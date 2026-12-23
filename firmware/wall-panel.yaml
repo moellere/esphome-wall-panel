@@ -118,6 +118,7 @@ binary_sensor:
   - platform: homeassistant
     id: light1_state
     entity_id: ${light1_entity}
+    trigger_on_initial_state: true   # without this the first state after boot is not shown
     on_state:
       - lvgl.widget.update:
           id: btn_light1
@@ -129,6 +130,7 @@ binary_sensor:
   - platform: homeassistant
     id: light2_state
     entity_id: ${light2_entity}
+    trigger_on_initial_state: true   # without this the first state after boot is not shown
     on_state:
       - lvgl.widget.update:
           id: btn_light2
@@ -140,6 +142,7 @@ binary_sensor:
   - platform: homeassistant
     id: light3_state
     entity_id: ${light3_entity}
+    trigger_on_initial_state: true   # without this the first state after boot is not shown
     on_state:
       - lvgl.widget.update:
           id: btn_light3
@@ -151,6 +154,7 @@ binary_sensor:
   - platform: homeassistant
     id: light4_state
     entity_id: ${light4_entity}
+    trigger_on_initial_state: true   # without this the first state after boot is not shown
     on_state:
       - lvgl.widget.update:
           id: btn_light4

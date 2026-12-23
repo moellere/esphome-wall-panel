@@ -1,0 +1,191 @@
+# Zone panel: takes over the wired door, window and motion zones of an old alarm
+# system and reports them to Home Assistant. A D1 Mini (ESP8266) with an MCP23017
+# I2C port expander: twelve zone inputs, one siren output, and a piezo buzzer
+# that chirps when a door or window opens.
+#
+# Rename the zones for your house. Home Assistant does the arming logic.
+substitutions:
+  name: zone-panel
+  chirp: "short:d=4,o=5,b=100:16e6,16e6"
+
+esp8266:
+  board: d1_mini
+
+esphome:
+  name: ${name}
+  on_boot:
+    priority: -10
+    then:
+      - wait_until:
+          api.connected:
+      - rtttl.play: "success:d=24,o=5,b=100:c,g,b"   # three notes once Home Assistant connects
+
+logger:
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  # Lets Home Assistant play any RTTTL tune on the buzzer (entry delay beeps, chimes)
+  actions:
+    - action: play_rtttl
+      variables:
+        song_str: string
+      then:
+        - rtttl.play:
+            rtttl: !lambda 'return song_str;'
+
+# Piezo buzzer on D7
+output:
+  - platform: esp8266_pwm
+    pin: D7
+    id: rtttl_out
+rtttl:
+  output: rtttl_out
+
+i2c:        # D1 Mini defaults: SDA = D2, SCL = D1
+
+mcp23017:
+  - id: zones
+    address: 0x20
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+binary_sensor:
+  - platform: gpio
+    name: "Zone 1 (bedroom door and window)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 4      # MCP23017 pin A4
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 2 (patio doors)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 5      # MCP23017 pin A5
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 3 (windows)"
+    device_class: window
+    pin:
+      mcp23xxx: zones
+      number: 6      # MCP23017 pin A6
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 4 (spare)"
+    pin:
+      mcp23xxx: zones
+      number: 7      # MCP23017 pin A7
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 5 (kitchen door)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 8      # MCP23017 pin B0
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 6 (kitchen window)"
+    device_class: window
+    pin:
+      mcp23xxx: zones
+      number: 9      # MCP23017 pin B1
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 7 (motion detector)"
+    device_class: motion
+    pin:
+      mcp23xxx: zones
+      number: 10      # MCP23017 pin B2
+      mode: INPUT
+      inverted: true
+  - platform: gpio
+    name: "Zone 8 (garage entry door)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 11      # MCP23017 pin B3
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 9 (front door)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 12      # MCP23017 pin B4
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 10 (laundry door)"
+    device_class: door
+    pin:
+      mcp23xxx: zones
+      number: 13      # MCP23017 pin B5
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 11 (spare)"
+    pin:
+      mcp23xxx: zones
+      number: 14      # MCP23017 pin B6
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+  - platform: gpio
+    name: "Zone 12 (spare)"
+    pin:
+      mcp23xxx: zones
+      number: 15      # MCP23017 pin B7
+      mode: INPUT
+      inverted: true
+    on_press:
+      - rtttl.play: ${chirp}
+
+switch:
+  - platform: restart
+    name: "Restart"
+  - platform: gpio
+    name: "Siren"
+    id: siren
+    pin:
+      mcp23xxx: zones
+      number: 3      # MCP23017 pin A3
+      mode: OUTPUT
+      inverted: true

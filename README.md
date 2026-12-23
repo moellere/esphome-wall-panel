@@ -138,6 +138,12 @@ it, or put a better-shielded sensor there.
   otherwise it is the installed config. It compiles; it has not been flashed in that form.
 - Not tried: SPI at 20 MHz, a dimmed idle screen, a second page.
 
+## Companion: the zone panel
+
+The keypad was the last piece of the old alarm system to go. Its main board had already been
+replaced by a D1 Mini and an MCP23017 that read the original wired door, window and motion
+sensors and drive the siren. That config is in [zone-panel](zone-panel/).
+
 ## How it was built
 
 The hardware choice and first case came out of one Claude Code session; the bring-up, firmware,

@@ -4,8 +4,8 @@ Before the wall panel, the alarm system's main board was replaced the same way. 
 window and motion sensors all still run back to the old panel's cabinet, so a D1 Mini with an
 MCP23017 port expander sits there now and reports every zone to Home Assistant.
 
-That one was designed, wired and written by hand, with no AI involved, and has been running since
-2024. [zone-panel.yaml](zone-panel.yaml) is its config; for publication the room names were made
+That one was designed, wired and written by hand, with no AI involved, and dates from
+2024 or earlier. [zone-panel.yaml](zone-panel.yaml) is its config; for publication the room names were made
 generic and the shared includes were folded into one file, and nothing else was changed:
 
 - **Twelve zone inputs** on MCP23017 pins A4 to A7 and B0 to B7, read as active-low.

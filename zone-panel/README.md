@@ -5,8 +5,9 @@ window and motion sensors all still run back to the old panel's cabinet, so a D1
 MCP23017 port expander sits there now and reports every zone to Home Assistant.
 
 That one was designed, wired and written by hand, with no AI involved, and dates from
-2024 or earlier. [zone-panel.yaml](zone-panel.yaml) is its config; for publication the room names were made
-generic and the shared includes were folded into one file, and nothing else was changed:
+2024 or earlier. [zone-panel.yaml](zone-panel.yaml) is its config; for publication it was tidied
+(generic room names, shared includes folded into one file, credentials moved to a secrets file with
+API encryption added); the pins and the logic are as built:
 
 - **Twelve zone inputs** on MCP23017 pins A4 to A7 and B0 to B7, read as active-low.
 - **Siren output** on pin A3, active-low, exposed as a switch.

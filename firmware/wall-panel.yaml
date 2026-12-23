@@ -427,6 +427,7 @@ lvgl:
             width: 480
             height: 40
             bg_color: ${c_bar}
+            text_color: ${c_text}   # labels inside take the theme's dark text otherwise
             radius: 0
             border_width: 0
             pad_all: 0

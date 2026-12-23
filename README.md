@@ -144,3 +144,9 @@ The hardware choice and first case came out of one Claude Code session; the brin
 case fixes, base plate and this write-up came out of another, working over WiFi against the real
 device with the owner doing the soldering, measuring and wall work. The case files are the ones that were printed; the YAML is the installed config with the
 house-specific names replaced.
+
+## Licence
+
+- Firmware and everything else not listed below: [MIT](LICENSE).
+- Case design (`case/`) and the documents and images under `docs/`:
+  [CC BY 4.0](case/LICENSE.md).

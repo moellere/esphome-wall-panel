@@ -3,7 +3,7 @@
 # the board's WS2812 as a status light. Wiring: ../docs/wiring.md. Case: ../case/.
 #
 # Screen (480x320, LVGL): status bar with time, date and temperatures; two garage
-# door tiles (press and hold); four light buttons (tap). All actions go through
+# door tiles (press and hold); five light buttons (tap). All actions go through
 # Home Assistant, so "Allow the device to perform Home Assistant actions" must be
 # on for this device in the ESPHome integration.
 substitutions:
@@ -21,6 +21,8 @@ substitutions:
   light3_name: "GARAGE"
   light4_entity: light.outside
   light4_name: "OUTSIDE"
+  light5_entity: light.laundry
+  light5_name: "LAUNDRY"
   outdoor_temp_entity: sensor.outdoor_temperature
   indoor_temp_entity: sensor.indoor_temperature
   indoor_label: "Garage"
@@ -163,6 +165,18 @@ binary_sensor:
       - lvgl.label.update:
           id: lbl_light4_state
           text: !lambda 'return x ? "ON" : "OFF";'
+  - platform: homeassistant
+    id: light5_state
+    entity_id: ${light5_entity}
+    trigger_on_initial_state: true   # without this the first state after boot is not shown
+    on_state:
+      - lvgl.widget.update:
+          id: btn_light5
+          state:
+            checked: !lambda return x;
+      - lvgl.label.update:
+          id: lbl_light5_state
+          text: !lambda 'return x ? "ON" : "OFF";'
 
 sensor:
   - platform: homeassistant
@@ -259,6 +273,16 @@ script:
           action: homeassistant.toggle
           data:
             entity_id: ${light4_entity}
+      - delay: 800ms
+
+  - id: light5_tap
+    mode: single
+    then:
+      - logger.log: "light5 tap -> toggle"
+      - homeassistant.action:
+          action: homeassistant.toggle
+          data:
+            entity_id: ${light5_entity}
       - delay: 800ms
 
   - id: update_clock
@@ -514,7 +538,7 @@ lvgl:
             id: btn_light1
             x: 6
             y: 216
-            width: 112
+            width: 89
             height: 98
             checkable: true
             styles: [st_tile, st_light]
@@ -528,6 +552,7 @@ lvgl:
                   align: CENTER
                   y: -14
                   text: ${light1_name}
+                  text_font: montserrat_14
               - label:
                   id: lbl_light1_state
                   align: CENTER
@@ -536,9 +561,9 @@ lvgl:
                   text_font: montserrat_20
         - button:
             id: btn_light2
-            x: 125
+            x: 101
             y: 216
-            width: 112
+            width: 89
             height: 98
             checkable: true
             styles: [st_tile, st_light]
@@ -552,6 +577,7 @@ lvgl:
                   align: CENTER
                   y: -14
                   text: ${light2_name}
+                  text_font: montserrat_14
               - label:
                   id: lbl_light2_state
                   align: CENTER
@@ -560,9 +586,9 @@ lvgl:
                   text_font: montserrat_20
         - button:
             id: btn_light3
-            x: 243
+            x: 196
             y: 216
-            width: 112
+            width: 89
             height: 98
             checkable: true
             styles: [st_tile, st_light]
@@ -576,6 +602,7 @@ lvgl:
                   align: CENTER
                   y: -14
                   text: ${light3_name}
+                  text_font: montserrat_14
               - label:
                   id: lbl_light3_state
                   align: CENTER
@@ -584,9 +611,9 @@ lvgl:
                   text_font: montserrat_20
         - button:
             id: btn_light4
-            x: 362
+            x: 291
             y: 216
-            width: 112
+            width: 89
             height: 98
             checkable: true
             styles: [st_tile, st_light]
@@ -600,8 +627,34 @@ lvgl:
                   align: CENTER
                   y: -14
                   text: ${light4_name}
+                  text_font: montserrat_14
               - label:
                   id: lbl_light4_state
+                  align: CENTER
+                  y: 16
+                  text: "--"
+                  text_font: montserrat_20
+        - button:
+            id: btn_light5
+            x: 386
+            y: 216
+            width: 89
+            height: 98
+            checkable: true
+            styles: [st_tile, st_light]
+            checked:
+              bg_color: ${c_on}
+              text_color: 0x000000
+            on_short_click:
+              - script.execute: light5_tap
+            widgets:
+              - label:
+                  align: CENTER
+                  y: -14
+                  text: ${light5_name}
+                  text_font: montserrat_14
+              - label:
+                  id: lbl_light5_state
                   align: CENTER
                   y: 16
                   text: "--"

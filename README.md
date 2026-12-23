@@ -13,7 +13,7 @@ What it does:
 
 - **Two garage door tiles.** Each shows open, closed, opening or closing, and toggles the door on a
   press and hold (0.8 s), so a brush against the screen does not move a door.
-- **Four light buttons.** Tap to toggle; the button shows the light's real state.
+- **Five light buttons.** Tap to toggle; the button shows the light's real state.
 - **Status bar.** Time, date and two temperatures.
 - **Status LED.** Shines through a thin spot in the front of the case: dim green when both doors
   are closed, amber when one is open, pulsing amber while one moves, violet when a door's state is
@@ -49,7 +49,7 @@ Eight signal wires from the display to the ESP32, and 5 V and ground from the bu
 (written on ESPHome 2026.12, ESP-IDF framework, LVGL for the screen).
 
 1. Copy `firmware/secrets.example.yaml` to `firmware/secrets.yaml` and fill it in.
-2. Edit the `substitutions:` at the top: your two cover entities, four light or switch entities,
+2. Edit the `substitutions:` at the top: your two cover entities, five light or switch entities,
    two temperature sensors and the button labels.
 3. `esphome run firmware/wall-panel.yaml` (USB the first time, over WiFi after that).
 4. In Home Assistant, open the ESPHome integration, choose the device's **Configure**, and turn

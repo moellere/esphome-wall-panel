@@ -134,7 +134,7 @@ it, or put a better-shielded sensor there.
   published, and the firmware's display, touch, door tiles and status LED.
 - The latch took four tries. The first arm was too short and its 1.6 mm hook did not hold; the
   third (1.5 mm longer, 3 mm hook) held with a little play. The published arm has a 4 mm hook and
-  has been printed but not yet confirmed on the wall.
+  has not yet been confirmed on the wall.
 - The public config adds API encryption and an OTA password and uses placeholder entity names;
   otherwise it is the installed config. It compiles; it has not been flashed in that form.
 - Not tried: SPI at 20 MHz, a dimmed idle screen, a second page.
